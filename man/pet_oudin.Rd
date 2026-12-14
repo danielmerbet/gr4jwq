@@ -10,6 +10,8 @@ pet_oudin(doy, lat, tmean)
 \item{doy}{day of year.}
 
 \item{lat}{latitude (degrees); scalar or the length of `doy`.}
+
+\item{tmean}{daily mean air temperature (deg C).}
 }
 \value{
 PET in mm/day.

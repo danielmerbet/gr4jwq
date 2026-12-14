@@ -27,10 +27,13 @@ crit_kge_monthly <- function(dates) {
 quiet <- function(expr) withCallingHandlers(suppressMessages(expr), warning = function(w)
   if (grepl("MeanAnSolidPrecip", conditionMessage(w), fixed = TRUE)) invokeRestart("muffleWarning"))
 
+# the outputs airGRiwrm itself needs on every node (airGRiwrm 0.8.1, internal MinimalOutputsSim)
+MINIMAL_OUTPUTS <- c("DatesR", "WarmUpQsim", "Qsim", "Qsim_m3", "QsimDown", "Param", "StateEnd")
+
 run_options <- function(model, run_idx, warmup_idx, isimip = FALSE) quiet({
   RO <- if (isimip)
     airGRiwrm::CreateRunOptions(model$IM, IndPeriod_WarmUp = warmup_idx, IndPeriod_Run = run_idx,
-      Outputs_Sim = unique(c(airGRiwrm:::MinimalOutputsSim, "AE", "QR", "QD", "Prod", "Rout", "SnowPack"))) else
+      Outputs_Sim = unique(c(MINIMAL_OUTPUTS, "AE", "QR", "QD", "Prod", "Rout", "SnowPack"))) else
     airGRiwrm::CreateRunOptions(model$IM, IndPeriod_WarmUp = warmup_idx, IndPeriod_Run = run_idx)
   if (!is.null(model$res)) RO <- h06_inistates(RO, model$res)
   RO

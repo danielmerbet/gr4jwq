@@ -27,6 +27,7 @@ pet_hargreaves <- function(doy, lat, tmean, tmin, tmax) {
 
 #' Oudin potential evapotranspiration (airGR::PE_Oudin)
 #' @inheritParams pet_hargreaves
+#' @param tmean daily mean air temperature (deg C).
 #' @return PET in mm/day.
 #' @export
 pet_oudin <- function(doy, lat, tmean) {

@@ -45,6 +45,7 @@ gr_landcover <- function(forest = NULL, urban = NULL, kc_forest = 1.2, urban_dir
 #' Groups follow the ISIMIP/GGCMI crop groups. kc_ini where Table 12 gives only group values: cereals 0.3,
 #' legumes 0.4, roots and tubers 0.5, oil crops 0.35; perennials (c3per, c4per) irrigated all year with a constant
 #' Kc. p_days: days of the trailing precipitation mean in Peff (3 for rice).
+#' @importFrom utils read.csv
 #' @export
 KC_TABLE <- utils::read.csv(text = "
 group,kc_ini,kc_mid,kc_end,l_ini,l_dev,l_mid,l_late,p_days
