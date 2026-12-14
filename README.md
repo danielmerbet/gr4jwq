@@ -3,6 +3,8 @@
 A semi-distributed rainfall–runoff and river water-quality model for any river network: grid cells or sub-basins,
 from one catchment to the globe. Free to use for any purpose under the GPL-3.
 
+Website with the documentation: https://danielmerbet.github.io/gr4jwq/
+
 Built on [airGR](https://cran.r-project.org/package=airGR) (GR4J, Perrin et al. 2003; CemaNeige, Valéry et al. 2014)
 and [airGRiwrm](https://cran.r-project.org/package=airGRiwrm) (networks, routing, water use, reservoirs).
 

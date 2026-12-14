@@ -13,7 +13,7 @@ Description: A semi-distributed rainfall-runoff and river water-quality model fo
     parameters to ungauged units, river temperature, and daily total nitrogen and phosphorus with the retention
     equations of IMAGE-GNM (Beusen et al. 2015 <doi:10.5194/gmd-8-4045-2015>).
 License: GPL-3
-URL: https://github.com/danielmerbet/gr4jwq
+URL: https://github.com/danielmerbet/gr4jwq, https://danielmerbet.github.io/gr4jwq/
 BugReports: https://github.com/danielmerbet/gr4jwq/issues
 Encoding: UTF-8
 Depends: R (>= 4.1)

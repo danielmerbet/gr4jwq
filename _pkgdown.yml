@@ -1,0 +1,28 @@
+url: https://danielmerbet.github.io/gr4jwq/
+template:
+  bootstrap: 5
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+articles:
+- title: Get started
+  contents:
+  - douro
+- title: Model documentation
+  contents:
+  - model-description
+  - gr4jwq-science
+reference:
+- title: River network
+  contents: [gr_network, gr_upstream, gr_subnetwork]
+- title: Model set-up, calibration and runs
+  contents: [gr_setup, gr_calibrate, crit_kge_monthly, gr_param_table, gr_run, gr_discharge, gr_outputs, kge]
+- title: Evapotranspiration
+  contents: [pet_hargreaves, pet_oudin]
+- title: Human influence
+  contents: [gr_landcover, yearly_to_daily, irrigation_need, KC_TABLE, gr_wateruse, gr_reservoirs, h06_release]
+- title: Ungauged units
+  contents: [gr_transfer, gr_subbasin_area]
+- title: Water quality and temperature
+  contents: [gr4jwq, wq_inputs, WQ_PARAMS, wq_forms, WQ_FORM_PARAMS, river_temperature, TRIVER_COEF]
