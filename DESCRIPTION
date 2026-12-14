@@ -2,7 +2,7 @@ Package: gr4jceab
 Type: Package
 Title: Semi-Distributed GR4J-CemaNeige with Human Water Use, Reservoirs and Water Quality
 Version: 0.1.0
-Authors@R: person("Daniel", "Mercado Bettín", role = c("aut", "cre"), email = "TODO-maintainer@example.org")
+Authors@R: person("Daniel", "Mercado Bettín", role = c("aut", "cre"), email = "daniel.mercado@csic.es")
 Description: A semi-distributed rainfall-runoff model for any river network (grid cells or sub-basins),
     built on the GR4J and CemaNeige models of 'airGR' and the network tools of 'airGRiwrm'. Adds
     Hargreaves-Samani potential evapotranspiration, a land-cover crop coefficient and urban direct runoff,
@@ -15,3 +15,4 @@ Depends: R (>= 4.1)
 Imports: airGR (>= 1.7.6), airGRiwrm (>= 0.8.1), stats, utils
 Suggests: knitr, rmarkdown
 Config/roxygen2/version: 8.1.2
+VignetteBuilder: knitr
