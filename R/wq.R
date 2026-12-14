@@ -263,3 +263,42 @@ gr4jwq <- function(run, inputs, params = WQ_PARAMS, reservoir = c("plug", "mixed
   }
   out
 }
+
+#' Default nutrient-form parameters
+#'
+#' Fitted to same-day GRQA v1.4 samples (form / total) at the TN and TP sites of the default parameter fit.
+#' N: dissolved share of TN, and the DIN share as a logistic function of the simulated TN; P: fixed fractions.
+#' @format list with elements N (dissolved, alpha, beta, lnC0, lnC_clip) and P (DIP, DOP, PP).
+#' @export
+WQ_FORM_PARAMS <- list(
+  N = list(dissolved = 0.7791444136383803, alpha = 0.48955494716199843, beta = 0.8612460521391454,
+           lnC0 = 0.1111414129590876, lnC_clip = c(-2.2073023319244385, 1.8083105087280273)),
+  P = list(DIP = 0.40725045528243237, DOP = 0.09742800389057044, PP = 0.4953215408269972))
+
+#' Nitrogen and phosphorus forms
+#'
+#' Splits the routed daily total into forms. N: TDN = d TN, DIN = d logistic(alpha + beta (ln TN - lnC0)) TN
+#' with ln TN clipped to `lnC_clip` (the range of the observed TN), DON = TDN - DIN, PN = (1 - d) TN. P: fixed
+#' fractions of TP (DIP, DOP, PP; TDP = DIP + DOP).
+#' @param el "N" or "P".
+#' @param conc concentration of the total (mg/L), any shape.
+#' @param load load of the total (kg/day), the same shape.
+#' @param forms parameters, default [WQ_FORM_PARAMS].
+#' @return named list of forms (tdn, din, don, pn or tdp, dip, dop, pp), each list(conc, load).
+#' @examples
+#' f <- wq_forms("N", conc = c(0.5, 2, 6), load = c(10, 40, 120))
+#' sapply(f, function(x) x$conc)
+#' @export
+wq_forms <- function(el, conc, load, forms = WQ_FORM_PARAMS) {
+  if (el == "N") {
+    f <- forms$N; g <- f$dissolved
+    lc <- suppressWarnings(log(conc)); lc[!is.finite(lc)] <- f$lnC_clip[1]
+    lc <- pmin(pmax(lc, f$lnC_clip[1]), f$lnC_clip[2])
+    din <- g / (1 + exp(-(f$alpha + f$beta * (lc - f$lnC0))))
+    fr <- list(tdn = g + 0 * din, din = din, don = g - din, pn = 1 - g + 0 * din)
+  } else {
+    f <- forms$P; one <- 1 + 0 * conc
+    fr <- list(tdp = one * (f$DIP + f$DOP), dip = one * f$DIP, dop = one * f$DOP, pp = one * f$PP)
+  }
+  lapply(fr, function(v) list(conc = v * conc, load = v * load))
+}

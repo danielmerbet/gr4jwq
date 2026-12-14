@@ -18,7 +18,7 @@ and [airGRiwrm](https://cran.r-project.org/package=airGRiwrm) (networks, routing
 | Reservoirs | `gr_reservoirs()` | Hanasaki et al. (2006) rule, recomputed on every run (also during calibration) |
 | Calibration | `gr_calibrate()` | KGE' on daily or monthly flows, upstream-to-downstream with simulated inflow |
 | Ungauged units | `gr_transfer()` | parameters of the first gauge downstream, X4 scaled with area^0.3 |
-| Water quality | `gr4jwq()` | daily TN and TP: export-coefficient sources, IMAGE-GNM retention in streams, channels, lakes and reservoirs |
+| Water quality | `gr4jwq()`, `wq_forms()` | daily TN and TP and their forms: export-coefficient sources, IMAGE-GNM retention in streams, channels, lakes and reservoirs |
 | River temperature | `river_temperature()` | air–water regression by Köppen–Geiger group (GRQA v1.4) |
 
 ## Install
@@ -45,7 +45,11 @@ wq  <- gr4jwq(run, wq_inputs(n_agri, n_nat, n_point, p_agri, p_point))   # TN, T
 ```
 
 Inputs are plain matrices (days × units, column names = unit ids) and tables; yearly data are matrices years × units
-with the years as row names. See `?gr_setup` and the vignette.
+with the years as row names. Documentation:
+
+- `vignette("douro")`: a worked example on the upper Douro;
+- `vignette("model-description")`: hydrology, water use and reservoirs: equations, choices and references;
+- `vignette("gr4jwq-science")`: river N and P: equations, default parameters, evaluation and limitations.
 
 ## Tests
 

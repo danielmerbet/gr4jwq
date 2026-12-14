@@ -1,6 +1,6 @@
 # Reservoirs: Hanasaki et al. (2006, J. Hydrol. 327, 22) operating rule.
 #
-# Equations as restated in open-access papers (Hanasaki et al. 2023 GMD 16, 5449, eqs. 1, 2, 4; Yassin et al. 2019
+# Equations as restated in open-access papers (Abeshu et al. 2023 GMD 16, 5449, eqs. 1, 2, 4; Yassin et al. 2019
 # HESS 23, 3735, eqs. 9-10; Coerver et al. 2018 HESS 22, 831, eqs. 21-22):
 #   provisional monthly release r'(m,y):
 #     non-irrigation reservoirs: r' = i_a

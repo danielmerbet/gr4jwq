@@ -14,7 +14,8 @@ full <- identical(Sys.getenv("GR4JCEAB_FULL"), "true")   # the calibration takes
 
 This walkthrough sets up the model for the upper Douro (Spain) on 24 units of a 0.5° grid, runs it with
 parameters taken from a global parameter field, calibrates it on two GRDC gauges, and adds water quality.
-All inputs come with the package (`inst/extdata/README_douro.md` lists sources and licences).
+All inputs come with the package (`inst/extdata/README_douro.md` lists sources and licences). The equations are
+described in `vignette("model-description")` and `vignette("gr4jwq-science")`.
 
 ```{r data}
 library(gr4jwq)
