@@ -4,7 +4,8 @@
 #'
 #' The area between a gauge and the gauges upstream of it: the units whose first gauge downstream (themselves
 #' included) is this gauge.
-#' @param net a [gr_network()]. @param gauge_units unit ids of the gauges.
+#' @param net a [gr_network()].
+#' @param gauge_units unit ids of the gauges.
 #' @return named vector (by gauge unit) of km2.
 #' @export
 gr_subbasin_area <- function(net, gauge_units) {

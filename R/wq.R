@@ -91,7 +91,8 @@ wq_inputs <- function(n_agri, n_nat, n_point, p_agri, p_point, land_km2 = NULL, 
 #' @param run a [gr_run()] with `outputs = "all"`.
 #' @param inputs [wq_inputs()].
 #' @param params list(N = ..., P = ...), default [WQ_PARAMS_V4].
-#' @param reservoir "plug" or "mixed". @param local_cap cap (mg/L) of the local concentration output (TN, TP).
+#' @param reservoir "plug" or "mixed".
+#' @param local_cap cap (mg/L) of the local concentration output (TN, TP).
 #' @return list per element (N, P): load (kg/day leaving the unit), conc (mg/L in the river leaving the unit),
 #'   local (mg/L of the unit's own diffuse runoff after its small streams: input for small lakes inside the unit),
 #'   budget (sources and losses per process, kg over the run); plus dates.

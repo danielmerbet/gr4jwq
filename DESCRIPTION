@@ -14,3 +14,4 @@ Encoding: UTF-8
 Depends: R (>= 4.1)
 Imports: airGR (>= 1.7.6), airGRiwrm (>= 0.8.1), stats, utils
 Suggests: knitr, rmarkdown
+Config/roxygen2/version: 8.1.2

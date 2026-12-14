@@ -132,7 +132,8 @@ gr_discharge <- function(run, units = run$model$net$id, unit = c("m3s", "mm")) {
 }
 
 #' KGE' and its components
-#' @param sim,obs vectors. @param dates optional dates: with `monthly = TRUE` the score is on monthly means.
+#' @param sim,obs vectors.
+#' @param dates optional dates: with `monthly = TRUE` the score is on monthly means.
 #' @param monthly logical.
 #' @return named vector KGE, r, beta, gamma.
 #' @export

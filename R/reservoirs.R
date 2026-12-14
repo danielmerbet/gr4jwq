@@ -40,7 +40,9 @@ mmean <- function(x, k) (rowsum(x, k$mi, reorder = FALSE)[, 1] / k$nmi)[k$mi]
 
 #' Hanasaki release of one reservoir
 #' @param dates daily dates, or a calendar from the internal h06_calendar().
-#' @param inflow,demand m3/day. @param Cd capacity on each day (m3). @param irrigation logical.
+#' @param inflow,demand m3/day.
+#' @param Cd capacity on each day (m3).
+#' @param irrigation logical.
 #' @param S0 initial storage (m3).
 #' @return list(release, storage).
 #' @export
