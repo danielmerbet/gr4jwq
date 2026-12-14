@@ -16,3 +16,7 @@ a function of class FUN_CRIT.
 KGE' (Kling et al. 2012) of the monthly means of the days with observations. For gauges that report monthly
 values: give the monthly mean on every day of the month in the observations.
 }
+\examples{
+f <- crit_kge_monthly(seq(as.Date("2000-01-01"), by = "day", length.out = 730))
+class(f)
+}

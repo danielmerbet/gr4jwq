@@ -19,3 +19,6 @@ PET in mm/day.
 \description{
 Oudin potential evapotranspiration (airGR::PE_Oudin)
 }
+\examples{
+pet_oudin(doy = 180, lat = 41, tmean = 22)
+}

@@ -21,3 +21,15 @@ an object of class `gr_run`.
 \description{
 Run the model
 }
+\examples{
+x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+n <- x$network
+net <- gr_network(n$id, n$down, n$area_km2, n$lat, n$lon,
+                  upstream_area_km2 = n$upstream_area_km2)
+m <- gr_setup(net, x$dates, x$precip, x$tmean, x$tmin, x$tmax,
+              hypso = x$hypso, elevation = x$elevation,
+              all_gauged = TRUE)
+run <- gr_run(m, gr_param_table(m, x$params_global))
+q <- gr_discharge(run, x$gauges$unit)
+colMeans(q)   # m3/s
+}

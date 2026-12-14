@@ -18,3 +18,7 @@ matrix days x units.
 \description{
 Expand yearly values to days
 }
+\examples{
+m <- matrix(c(0.1, 0.2), 2, 1, dimnames = list(c("2000", "2001"), "u1"))
+yearly_to_daily(m, c(1999, 2000, 2001, 2002))
+}

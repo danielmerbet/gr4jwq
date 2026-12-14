@@ -10,6 +10,10 @@
 #' @param upstream_area_km2 upstream area of each unit including itself. Default: computed from `area_km2`.
 #'   Give it when an external value must be kept (e.g. the DDM30 table), so results match that set-up exactly.
 #' @return a data.frame of class `gr_network`, rows in the order given.
+#' @examples
+#' net <- gr_network(id = c("a", "b", "c"), down = c("c", "c", NA), area_km2 = c(800, 600, 500),
+#'                   lat = c(41.0, 41.4, 41.2), lon = c(-4.0, -3.6, -3.2))
+#' net
 #' @export
 gr_network <- function(id, down, area_km2, lat, lon, length_km = NULL, upstream_area_km2 = NULL) {
   id <- as.character(id); down <- as.character(down); down[down %in% c("", "NA")] <- NA
@@ -52,6 +56,11 @@ topo_order <- function(id, down) {
 #' Units upstream of a unit (itself included)
 #' @param net a `gr_network`.
 #' @param unit one unit id.
+#' @return character vector of unit ids.
+#' @examples
+#' net <- gr_network(c("a", "b", "c"), c("c", "c", NA), c(800, 600, 500),
+#'                   lat = c(41, 41.4, 41.2), lon = c(-4, -3.6, -3.2))
+#' gr_upstream(net, "c")
 #' @export
 gr_upstream <- function(net, unit) {
   ups <- split(net$id, net$down); out <- q <- as.character(unit)
@@ -62,6 +71,11 @@ gr_upstream <- function(net, unit) {
 #' Keep the units upstream of the given outlets
 #' @param net a `gr_network`.
 #' @param outlets unit ids.
+#' @return a `gr_network` with the units upstream of the outlets.
+#' @examples
+#' net <- gr_network(c("a", "b", "c"), c("c", "c", NA), c(800, 600, 500),
+#'                   lat = c(41, 41.4, 41.2), lon = c(-4, -3.6, -3.2))
+#' gr_subnetwork(net, "a")
 #' @export
 gr_subnetwork <- function(net, outlets) {
   keep <- unique(unlist(lapply(outlets, function(u) gr_upstream(net, u))))

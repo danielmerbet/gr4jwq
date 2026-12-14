@@ -1,8 +1,7 @@
 # gr4jwq
 
 A semi-distributed rainfall–runoff and river water-quality model for any river network: grid cells or sub-basins,
-from one catchment to a continent. It is the model behind the global ISIMIP4 simulations **gr4j-cemaneige-ceab**,
-packaged so it can be applied to your own case study.
+from one catchment to the globe. Free to use for any purpose under the GPL-3.
 
 Built on [airGR](https://cran.r-project.org/package=airGR) (GR4J, Perrin et al. 2003; CemaNeige, Valéry et al. 2014)
 and [airGRiwrm](https://cran.r-project.org/package=airGRiwrm) (networks, routing, water use, reservoirs).
@@ -50,10 +49,9 @@ with the years as row names. See `?gr_setup` and the vignette.
 
 ## Tests
 
-`tests/test_synthetic.R` runs every module on a synthetic network (run by `R CMD check`). `tools/test_reference.R`
-checks that the package reproduces the gr4j-cemaneige-ceab code on a real basin (Douro): discharge, abstraction,
-reservoir storage and TN/TP agree to float32 precision.
+`tests/test_synthetic.R` runs every module on a synthetic network (run by `R CMD check`): calibration, the monthly
+criterion, irrigation, abstraction, reservoir storage and the nutrient mass balance.
 
 ## Licence
 
-GPL-3. Model output you produce is yours; the gr4j-cemaneige-ceab ISIMIP output is CC0.
+GPL-3.

@@ -22,9 +22,18 @@
 #' @param wateruse [gr_wateruse()] or NULL.
 #' @param reservoirs [gr_reservoirs()] or NULL.
 #' @param human_years year of each day whose human forcing (land cover, dams) applies; default the calendar year.
-#'   Give a constant for a fixed-human-forcing run (e.g. ISIMIP 2015soc).
+#'   Give a constant to hold the human influence at one year (e.g. for scenarios).
 #' @param nlayers CemaNeige elevation layers.
 #' @return an object of class `gr_model`.
+#' @examples
+#' x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+#' n <- x$network
+#' net <- gr_network(n$id, n$down, n$area_km2, n$lat, n$lon,
+#'                   upstream_area_km2 = n$upstream_area_km2)
+#' m <- gr_setup(net, x$dates, x$precip, x$tmean, x$tmin, x$tmax,
+#'               hypso = x$hypso, elevation = x$elevation,
+#'               all_gauged = TRUE, reservoirs = gr_reservoirs(x$dams))
+#' m
 #' @export
 gr_setup <- function(net, dates, precip, tmean, tmin = NULL, tmax = NULL, pet = "hargreaves", hypso = NULL,
                      elevation = NULL, gauges = NULL, all_gauged = is.null(gauges) || !nrow(gauges),

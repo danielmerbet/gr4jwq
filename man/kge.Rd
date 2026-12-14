@@ -19,3 +19,7 @@ named vector KGE, r, beta, gamma.
 \description{
 KGE' and its components
 }
+\examples{
+obs <- 10 + sin(seq(0, 20, length.out = 800)); sim <- 1.1 * obs
+kge(sim, obs)
+}

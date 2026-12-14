@@ -3,7 +3,7 @@
 S3method(print,gr_model)
 export(KC_TABLE)
 export(TRIVER_COEF)
-export(WQ_PARAMS_V4)
+export(WQ_PARAMS)
 export(crit_kge_monthly)
 export(gr4jwq)
 export(gr_calibrate)

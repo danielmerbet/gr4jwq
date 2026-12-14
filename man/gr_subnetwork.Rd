@@ -11,6 +11,14 @@ gr_subnetwork(net, outlets)
 
 \item{outlets}{unit ids.}
 }
+\value{
+a `gr_network` with the units upstream of the outlets.
+}
 \description{
 Keep the units upstream of the given outlets
+}
+\examples{
+net <- gr_network(c("a", "b", "c"), c("c", "c", NA), c(800, 600, 500),
+                  lat = c(41, 41.4, 41.2), lon = c(-4, -3.6, -3.2))
+gr_subnetwork(net, "a")
 }

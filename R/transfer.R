@@ -32,6 +32,12 @@ donor_of <- function(net, gauge_units) {     # first gauge downstream of each un
 #'   area_km2 = the gauge's sub-basin area (default [gr_subbasin_area()]).
 #' @param fallback data.frame unit, celerity, X1..CN2 for units without a gauge downstream, or NULL.
 #' @return data.frame unit, celerity, X1..CN2, source ("gauge" or "fallback"), donor (gauge unit) for [gr_param_table()].
+#' @examples
+#' net <- gr_network(c("a", "b", "c"), c("c", "c", NA), c(800, 600, 500),
+#'                   lat = c(41, 41.4, 41.2), lon = c(-4, -3.6, -3.2))
+#' gp <- data.frame(unit = "c", celerity = 1.2, X1 = 350, X2 = -0.5, X3 = 60, X4 = 1.8,
+#'                  CN1 = 0.4, CN2 = 3)
+#' gr_transfer(net, gp)
 #' @export
 gr_transfer <- function(net, gauge_params, fallback = NULL) {
   gp <- gauge_params; gp$unit <- as.character(gp$unit)
@@ -55,6 +61,7 @@ gr_transfer <- function(net, gauge_params, fallback = NULL) {
 #' Default river temperature regression (GRQA v1.4, 1981-2025, by Koppen-Geiger main group)
 #'
 #' Least squares on 19,865 sites; 5-fold cross-validation RMSE over sites 2.4 (A), 3.5 (B), 2.4 (C), 2.7 (D+E) deg C.
+#' @format data.frame: group (Koppen-Geiger main group), a (deg C), b, k (days of the air temperature mean).
 #' @export
 TRIVER_COEF <- data.frame(group = c("A", "B", "C", "D"), a = c(8.5065, 4.6407, 3.0273, 2.6172),
                           b = c(0.7105, 0.7943, 0.8392, 0.8261), k = c(3L, 3L, 5L, 5L))
@@ -69,6 +76,9 @@ TRIVER_COEF <- data.frame(group = c("A", "B", "C", "D"), a = c(8.5065, 4.6407, 3
 #' @param group Koppen-Geiger main group of each unit ("A", "B", "C", "D" or "E").
 #' @param coef data.frame group, a, b, k.
 #' @return matrix days x units, deg C.
+#' @examples
+#' tas <- matrix(10 + 10 * sin(seq(0, 6, length.out = 365)), 365, 1)
+#' summary(river_temperature(tas, "C")[, 1])
 #' @export
 river_temperature <- function(tas, group, coef = TRIVER_COEF) {
   stopifnot(length(group) == ncol(tas))

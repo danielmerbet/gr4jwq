@@ -12,6 +12,13 @@ irrigation is the main purpose).}
 
 \item{n_down}{number of units downstream whose demand an irrigation reservoir serves.}
 }
+\value{
+a list of reservoir options for [gr_setup()].
+}
 \description{
 Reservoir options
+}
+\examples{
+dams <- data.frame(unit = "u1", year = 1975, cap_m3 = 2e8, irrigation = 1)
+res <- gr_reservoirs(dams)
 }

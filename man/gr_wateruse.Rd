@@ -15,8 +15,15 @@ surface-water share leaves the river.}
 
 \item{other}{other consumptive use from the river (domestic, industry, ...), m3/day (matrix days x units), or NULL.}
 }
+\value{
+a list of water-use options for [gr_setup()].
+}
 \description{
 Water use is net abstraction: only the consumptive use leaves the river of the unit; the return flow
 (withdrawal - consumption) stays in it (WaterGAP, Doell et al. 2012, J. Geodyn. 59-60, 143). The abstraction
 never exceeds the water in the river (airGRiwrm Diversion node, Qmin = 0); the actual abstraction is reported.
+}
+\examples{
+use <- matrix(2e4, 10, 1, dimnames = list(NULL, "u1"))   # m3/day
+wu <- gr_wateruse(other = use)
 }

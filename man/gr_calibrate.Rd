@@ -35,3 +35,21 @@ Gauges are calibrated from upstream to downstream with simulated upstream inflow
 stop at the last calibration year; the objective is KGE' (airGR::ErrorCrit_KGE2), on monthly means for the
 gauges in `monthly`.
 }
+\examples{
+x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+n <- x$network
+net <- gr_network(n$id, n$down, n$area_km2, n$lat, n$lon,
+                  upstream_area_km2 = n$upstream_area_km2)
+\donttest{
+g <- x$gauges[1, ]                          # the smaller gauge (6 units)
+sub <- gr_subnetwork(net, g$unit)
+k <- x$dates < as.Date("1986-01-01")         # 1979-1985: 3 warm-up and 4 calibration years
+m <- gr_setup(sub, x$dates[k], x$precip[k, ], x$tmean[k, ], x$tmin[k, ], x$tmax[k, ],
+              hypso = x$hypso, elevation = x$elevation,
+              gauges = data.frame(gauge_id = g$gauge_id, unit = g$unit))
+up <- sub$upstream_area_km2[sub$id == g$unit]
+obs <- x$discharge[k, g$gauge_id, drop = FALSE] * g$area_obs_km2 / up  # mm/day, model area
+cb <- gr_calibrate(m, obs, x$dates[k] >= as.Date("1982-01-01"))
+cb$crit
+}
+}

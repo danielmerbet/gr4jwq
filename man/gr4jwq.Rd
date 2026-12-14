@@ -7,7 +7,7 @@
 gr4jwq(
   run,
   inputs,
-  params = WQ_PARAMS_V4,
+  params = WQ_PARAMS,
   reservoir = c("plug", "mixed"),
   local_cap = c(N = 4.65, P = 0.231)
 )
@@ -17,7 +17,7 @@ gr4jwq(
 
 \item{inputs}{[wq_inputs()].}
 
-\item{params}{list(N = ..., P = ...), default [WQ_PARAMS_V4].}
+\item{params}{list(N = ..., P = ...), default [WQ_PARAMS].}
 
 \item{reservoir}{"plug" or "mixed".}
 
@@ -30,4 +30,20 @@ list per element (N, P): load (kg/day leaving the unit), conc (mg/L in the river
 }
 \description{
 Run GR4J-WQ
+}
+\examples{
+x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+n <- x$network
+net <- gr_network(n$id, n$down, n$area_km2, n$lat, n$lon,
+                  upstream_area_km2 = n$upstream_area_km2)
+\donttest{
+m <- gr_setup(net, x$dates, x$precip, x$tmean, x$tmin, x$tmax,
+              hypso = x$hypso, elevation = x$elevation,
+              all_gauged = TRUE, reservoirs = gr_reservoirs(x$dams))
+run <- gr_run(m, gr_param_table(m, x$params_global), outputs = "all")
+inp <- wq_inputs(x$n_agri, x$n_nat, x$n_point, p_agri = x$p_point * 0, p_point = x$p_point,
+                 land_km2 = x$land_km2, lakes = x$lakes, dam_area = x$dams)
+wq <- gr4jwq(run, inp)
+round(wq$N$budget / wq$N$budget[["sources"]], 3)
+}
 }

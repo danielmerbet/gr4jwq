@@ -6,6 +6,9 @@
 #' values: give the monthly mean on every day of the month in the observations.
 #' @param dates dates of the calibration run period (the days of `InputsCrit$Obs`).
 #' @return a function of class FUN_CRIT.
+#' @examples
+#' f <- crit_kge_monthly(seq(as.Date("2000-01-01"), by = "day", length.out = 730))
+#' class(f)
 #' @export
 crit_kge_monthly <- function(dates) {
   mkey <- format(dates, "%Y-%m")
@@ -30,8 +33,8 @@ quiet <- function(expr) withCallingHandlers(suppressMessages(expr), warning = fu
 # the outputs airGRiwrm itself needs on every node (airGRiwrm 0.8.1, internal MinimalOutputsSim)
 MINIMAL_OUTPUTS <- c("DatesR", "WarmUpQsim", "Qsim", "Qsim_m3", "QsimDown", "Param", "StateEnd")
 
-run_options <- function(model, run_idx, warmup_idx, isimip = FALSE) quiet({
-  RO <- if (isimip)
+run_options <- function(model, run_idx, warmup_idx, all_outputs = FALSE) quiet({
+  RO <- if (all_outputs)
     airGRiwrm::CreateRunOptions(model$IM, IndPeriod_WarmUp = warmup_idx, IndPeriod_Run = run_idx,
       Outputs_Sim = unique(c(MINIMAL_OUTPUTS, "AE", "QR", "QD", "Prod", "Rout", "SnowPack"))) else
     airGRiwrm::CreateRunOptions(model$IM, IndPeriod_WarmUp = warmup_idx, IndPeriod_Run = run_idx)
@@ -58,13 +61,31 @@ period_idx <- function(model, warmup_years, end = NULL) {
 #' @param monthly gauge_ids calibrated on monthly KGE'.
 #' @param fixed named list gauge_id -> parameter vector (as returned in `$param`) for gauges not to calibrate.
 #' @return list(param = airGRiwrm parameter list by node, crit = final criterion by gauge, minutes).
+#' @examples
+#' x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+#' n <- x$network
+#' net <- gr_network(n$id, n$down, n$area_km2, n$lat, n$lon,
+#'                   upstream_area_km2 = n$upstream_area_km2)
+#' \donttest{
+#' g <- x$gauges[1, ]                          # the smaller gauge (6 units)
+#' sub <- gr_subnetwork(net, g$unit)
+#' k <- x$dates < as.Date("1986-01-01")         # 1979-1985: 3 warm-up and 4 calibration years
+#' m <- gr_setup(sub, x$dates[k], x$precip[k, ], x$tmean[k, ], x$tmin[k, ], x$tmax[k, ],
+#'               hypso = x$hypso, elevation = x$elevation,
+#'               gauges = data.frame(gauge_id = g$gauge_id, unit = g$unit))
+#' up <- sub$upstream_area_km2[sub$id == g$unit]
+#' obs <- x$discharge[k, g$gauge_id, drop = FALSE] * g$area_obs_km2 / up  # mm/day, model area
+#' cb <- gr_calibrate(m, obs, x$dates[k] >= as.Date("1982-01-01"))
+#' cb$crit
+#' }
 #' @export
 gr_calibrate <- function(model, obs, cal, warmup_years = 3, monthly = character(0), fixed = list()) {
   G <- model$gauges; stopifnot(nrow(G) > 0, all(G$gauge_id %in% colnames(obs)), nrow(obs) == length(model$dates))
   cal <- if (is.null(dim(cal))) matrix(cal, nrow(obs), nrow(G), dimnames = list(NULL, G$gauge_id)) else cal[, G$gauge_id, drop = FALSE]
   Q <- as.matrix(obs[, G$gauge_id, drop = FALSE]); Q[!cal] <- NA
   yr <- as.integer(format(model$dates, "%Y"))
-  last <- max(yr[rowSums(cal) > 0])
+  if (!any(cal & !is.na(Q))) stop("no calibration day has observations: check `cal` against the observation period")
+  last <- max(yr[rowSums(cal & !is.na(Q)) > 0])
   p <- period_idx(model, warmup_years, last)
   ROc <- run_options(model, p$run, p$warmup)
   Qc <- Q[p$run, , drop = FALSE]; colnames(Qc) <- G$unit
@@ -90,6 +111,17 @@ gr_calibrate <- function(model, obs, cal, warmup_years = 3, monthly = character(
 #' unit have 7 parameters (celerity first); headwater units 6. Reservoir nodes get their capacity.
 #' @param model a [gr_setup()] model.
 #' @param params data.frame unit, celerity, X1, X2, X3, X4, CN1, CN2.
+#' @return parameter list by node for [gr_run()].
+#' @examples
+#' x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+#' n <- x$network
+#' net <- gr_network(n$id, n$down, n$area_km2, n$lat, n$lon,
+#'                   upstream_area_km2 = n$upstream_area_km2)
+#' m <- gr_setup(net, x$dates, x$precip, x$tmean, x$tmin, x$tmax,
+#'               hypso = x$hypso, elevation = x$elevation,
+#'               all_gauged = TRUE)
+#' p <- gr_param_table(m, x$params_global)
+#' p[[1]]
 #' @export
 gr_param_table <- function(model, params) {
   params$unit <- as.character(params$unit)
@@ -111,11 +143,22 @@ gr_param_table <- function(model, params) {
 #' @param warmup_years years at the start used only for warm-up.
 #' @param outputs "minimal" (discharge) or "all" (also GR4J stores and fluxes for [gr_outputs()]).
 #' @return an object of class `gr_run`.
+#' @examples
+#' x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+#' n <- x$network
+#' net <- gr_network(n$id, n$down, n$area_km2, n$lat, n$lon,
+#'                   upstream_area_km2 = n$upstream_area_km2)
+#' m <- gr_setup(net, x$dates, x$precip, x$tmean, x$tmin, x$tmax,
+#'               hypso = x$hypso, elevation = x$elevation,
+#'               all_gauged = TRUE)
+#' run <- gr_run(m, gr_param_table(m, x$params_global))
+#' q <- gr_discharge(run, x$gauges$unit)
+#' colMeans(q)   # m3/s
 #' @export
 gr_run <- function(model, param, warmup_years = 3, outputs = c("minimal", "all")) {
   outputs <- match.arg(outputs)
   p <- period_idx(model, warmup_years)
-  RO <- run_options(model, p$run, p$warmup, isimip = outputs == "all")
+  RO <- run_options(model, p$run, p$warmup, all_outputs = outputs == "all")
   OM <- quiet(airGRiwrm::RunModel(model$IM, RunOptions = RO, Param = param))
   structure(list(model = model, param = param, OM = OM, run = p$run, outputs = outputs), class = "gr_run")
 }
@@ -139,6 +182,9 @@ gr_discharge <- function(run, units = run$model$net$id, unit = c("m3s", "mm")) {
 #' @param dates optional dates: with `monthly = TRUE` the score is on monthly means.
 #' @param monthly logical.
 #' @return named vector KGE, r, beta, gamma.
+#' @examples
+#' obs <- 10 + sin(seq(0, 20, length.out = 800)); sim <- 1.1 * obs
+#' kge(sim, obs)
 #' @export
 kge <- function(sim, obs, dates = NULL, monthly = FALSE) {
   ok <- is.finite(sim) & is.finite(obs)
@@ -156,6 +202,17 @@ kge <- function(sim, obs, dates = NULL, monthly = FALSE) {
 #' @return list: dis (m3/s), qtot (the unit's own runoff before routing, mm/day), evap (actual evaporation, mm/day),
 #'   potevap (reference PET, mm/day), swe (mean over the CemaNeige layers, mm), prod and rout (GR4J production and
 #'   routing stores, mm), abstraction (m3/s), resstor (m3) and resout (m3/s) at units with a reservoir, tas (deg C).
+#' @examples
+#' x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+#' n <- x$network
+#' net <- gr_network(n$id, n$down, n$area_km2, n$lat, n$lon,
+#'                   upstream_area_km2 = n$upstream_area_km2)
+#' m <- gr_setup(net, x$dates, x$precip, x$tmean, x$tmin, x$tmax,
+#'               hypso = x$hypso, elevation = x$elevation,
+#'               all_gauged = TRUE)
+#' run <- gr_run(m, gr_param_table(m, x$params_global), outputs = "all")
+#' o <- gr_outputs(run)
+#' names(o)
 #' @export
 gr_outputs <- function(run) {
   stopifnot(run$outputs == "all")

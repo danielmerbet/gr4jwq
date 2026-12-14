@@ -19,6 +19,8 @@ ra_fao56 <- function(doy, lat) {          # MJ m-2 day-1
 #' @param lat latitude (degrees); scalar or the length of `doy`.
 #' @param tmean,tmin,tmax daily mean, minimum and maximum air temperature (deg C).
 #' @return PET in mm/day.
+#' @examples
+#' pet_hargreaves(doy = 180, lat = 41, tmean = 22, tmin = 14, tmax = 30)
 #' @export
 pet_hargreaves <- function(doy, lat, tmean, tmin, tmax) {
   ra <- 0.408 * ra_fao56(doy, lat)
@@ -29,6 +31,8 @@ pet_hargreaves <- function(doy, lat, tmean, tmin, tmax) {
 #' @inheritParams pet_hargreaves
 #' @param tmean daily mean air temperature (deg C).
 #' @return PET in mm/day.
+#' @examples
+#' pet_oudin(doy = 180, lat = 41, tmean = 22)
 #' @export
 pet_oudin <- function(doy, lat, tmean) {
   airGR::PE_Oudin(JD = doy, Temp = tmean, Lat = lat, LatUnit = "deg")

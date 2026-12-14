@@ -3,6 +3,9 @@
 \name{TRIVER_COEF}
 \alias{TRIVER_COEF}
 \title{Default river temperature regression (GRQA v1.4, 1981-2025, by Koppen-Geiger main group)}
+\format{
+data.frame: group (Koppen-Geiger main group), a (deg C), b, k (days of the air temperature mean).
+}
 \usage{
 TRIVER_COEF
 }

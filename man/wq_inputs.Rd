@@ -33,8 +33,16 @@ the dam's release as outflow).}
 \item{dam_area}{data.frame unit, year, area_km2 (surface area of each dam, for reservoir retention); missing
 areas are capacity / `dam_depth` when `cap_m3` is given.}
 
-\item{dam_depth}{mean depth (m) for dams without an area (17.5 m: median capacity/area of the ISIMIP3a dams).}
+\item{dam_depth}{mean depth (m) for dams without an area (17.5 m: median capacity/area of the GRanD dams).}
+}
+\value{
+a list of inputs for [gr4jwq()].
 }
 \description{
 All yearly tables are matrices years x units (row names = years, column names = unit ids, kg/yr).
+}
+\examples{
+x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+inp <- wq_inputs(x$n_agri, x$n_nat, x$n_point, p_agri = x$p_point * 0, p_point = x$p_point,
+                 land_km2 = x$land_km2, lakes = x$lakes)
 }

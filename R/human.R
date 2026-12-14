@@ -7,6 +7,9 @@
 #' @param years year of each day whose values apply (e.g. the calendar year, or a fixed year for a
 #'   fixed-human-forcing run). Years outside the rows take the nearest available year.
 #' @return matrix days x units.
+#' @examples
+#' m <- matrix(c(0.1, 0.2), 2, 1, dimnames = list(c("2000", "2001"), "u1"))
+#' yearly_to_daily(m, c(1999, 2000, 2001, 2002))
 #' @export
 yearly_to_daily <- function(m, years) {
   yr <- as.integer(rownames(m)); stopifnot(!anyNA(yr))
@@ -20,7 +23,7 @@ yearly_to_daily <- function(m, years) {
 # Land cover (applied in gr_setup):
 # - forest: land-cover crop coefficient on the reference PET (FAO-56 ETc = Kc ET0): GR4J gets
 #   ET0 x (1 + (kc_forest - 1) x forest fraction); kc_forest = 1.2 was chosen on observed discharge at 47 gauges
-#   that lost forest (gr4j-cemaneige-ceab documentation); short vegetation Kc = 1.
+#   that lost forest; short vegetation Kc = 1.
 # - urban: urban_direct (0.5, WaterGAP 2.2d, Mueller Schmied et al. 2021, GMD 14, 1037, sect. 4.4.3) of the rain on
 #   the urban fraction runs off directly to the river of the unit; units whose urban fraction stays below urban_min
 #   get no direct-runoff node.
@@ -30,6 +33,10 @@ yearly_to_daily <- function(m, years) {
 #' @param kc_forest crop coefficient of forest.
 #' @param urban_direct share of the rain on urban land that runs off directly.
 #' @param urban_min smallest urban fraction that gets a direct-runoff node.
+#' @return a list of land-cover options for [gr_setup()].
+#' @examples
+#' x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+#' lc <- gr_landcover(forest = x$forest, urban = x$urban)
 #' @export
 gr_landcover <- function(forest = NULL, urban = NULL, kc_forest = 1.2, urban_direct = 0.5, urban_min = 0.01)
   list(forest = forest, urban = urban, kc_forest = kc_forest, urban_direct = urban_direct, urban_min = urban_min)
@@ -42,10 +49,12 @@ gr_landcover <- function(forest = NULL, urban = NULL, kc_forest = 1.2, urban_dir
 
 #' Default crop table (FAO-56 crop coefficients and stage lengths)
 #'
-#' Groups follow the ISIMIP/GGCMI crop groups. kc_ini where Table 12 gives only group values: cereals 0.3,
+#' Groups follow the GGCMI crop groups. kc_ini where Table 12 gives only group values: cereals 0.3,
 #' legumes 0.4, roots and tubers 0.5, oil crops 0.35; perennials (c3per, c4per) irrigated all year with a constant
 #' Kc. p_days: days of the trailing precipitation mean in Peff (3 for rice).
 #' @importFrom utils read.csv
+#' @format data.frame: group, kc_ini, kc_mid, kc_end (crop coefficients), l_ini, l_dev, l_mid, l_late (stage lengths,
+#'   days), p_days (days of the precipitation mean).
 #' @export
 KC_TABLE <- utils::read.csv(text = "
 group,kc_ini,kc_mid,kc_end,l_ini,l_dev,l_mid,l_late,p_days
@@ -93,6 +102,14 @@ peff <- function(P, n) {
 #' @param years year of each day whose irrigated area applies (default: the calendar year).
 #' @param kc_table crop table, default [KC_TABLE].
 #' @return matrix days x units, mm/day over the whole unit; attribute "irrigated" = irrigated fraction.
+#' @examples
+#' x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+#' d <- x$dates; doy <- as.numeric(format(d, "%j"))
+#' E0 <- sapply(seq_len(nrow(x$network)), function(j)
+#'   pet_hargreaves(doy, x$network$lat[j], x$tmean[, j], x$tmin[, j], x$tmax[, j]))
+#' colnames(E0) <- x$network$id
+#' irr <- irrigation_need(x$precip, E0, d, x$irr_frac, x$crop_calendar)
+#' summary(colMeans(irr) * 365)   # mm/yr over each unit
 #' @export
 irrigation_need <- function(P, E, dates, irr_frac, calendar, years = as.integer(format(dates, "%Y")),
                             kc_table = KC_TABLE) {
@@ -128,6 +145,10 @@ irrigation_need <- function(P, E, dates, irr_frac, calendar, years = as.integer(
 #' @param gw_share share of irrigation supplied from groundwater per unit (named vector; missing units 0). Only the
 #'   surface-water share leaves the river.
 #' @param other other consumptive use from the river (domestic, industry, ...), m3/day (matrix days x units), or NULL.
+#' @return a list of water-use options for [gr_setup()].
+#' @examples
+#' use <- matrix(2e4, 10, 1, dimnames = list(NULL, "u1"))   # m3/day
+#' wu <- gr_wateruse(other = use)
 #' @export
 gr_wateruse <- function(irrigation = NULL, gw_share = NULL, other = NULL)
   list(irrigation = irrigation, gw_share = gw_share, other = other)

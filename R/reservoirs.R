@@ -24,6 +24,10 @@ ALPHA_H06 <- 0.85
 #' @param dams data.frame unit, year (first year of operation), cap_m3 (capacity), irrigation (TRUE/1 if
 #'   irrigation is the main purpose).
 #' @param n_down number of units downstream whose demand an irrigation reservoir serves.
+#' @return a list of reservoir options for [gr_setup()].
+#' @examples
+#' dams <- data.frame(unit = "u1", year = 1975, cap_m3 = 2e8, irrigation = 1)
+#' res <- gr_reservoirs(dams)
 #' @export
 gr_reservoirs <- function(dams, n_down = 5L) {
   stopifnot(all(c("unit", "year", "cap_m3", "irrigation") %in% names(dams)))
@@ -45,6 +49,11 @@ mmean <- function(x, k) (rowsum(x, k$mi, reorder = FALSE)[, 1] / k$nmi)[k$mi]
 #' @param irrigation logical.
 #' @param S0 initial storage (m3).
 #' @return list(release, storage).
+#' @examples
+#' d <- seq(as.Date("2000-01-01"), as.Date("2002-12-31"), by = "day")
+#' inflow <- 1e6 * (1 + sin(2 * pi * as.numeric(format(d, "%j")) / 365))   # m3/day
+#' h <- h06_release(d, inflow, Cd = rep(2e8, length(d)), irrigation = FALSE)
+#' range(h$storage)
 #' @export
 h06_release <- function(dates, inflow, Cd, irrigation, demand = NULL, S0 = max(Cd) / 2) {
   k <- if (is.list(dates) && !is.null(dates$mi)) dates else h06_calendar(dates)

@@ -51,7 +51,7 @@ x units; or NULL to use `elevation` for every quantile.}
 \item{reservoirs}{[gr_reservoirs()] or NULL.}
 
 \item{human_years}{year of each day whose human forcing (land cover, dams) applies; default the calendar year.
-Give a constant for a fixed-human-forcing run (e.g. ISIMIP 2015soc).}
+Give a constant to hold the human influence at one year (e.g. for scenarios).}
 
 \item{nlayers}{CemaNeige elevation layers.}
 }
@@ -63,4 +63,14 @@ Every unit is one airGRiwrm node running CemaNeige-GR4J. Routing between units i
 (parameter: celerity in m/s) over `length_km`. Units with a gauge in `gauges` are calibrated; the others are
 "Ungauged" and take the parameters of the first gauge downstream (X4 scaled with area^0.3, Lobligeois 2014,
 airGRiwrm). Without gauges (or with `all_gauged = TRUE`) every unit gets its own parameters (see [gr_run()]).
+}
+\examples{
+x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+n <- x$network
+net <- gr_network(n$id, n$down, n$area_km2, n$lat, n$lon,
+                  upstream_area_km2 = n$upstream_area_km2)
+m <- gr_setup(net, x$dates, x$precip, x$tmean, x$tmin, x$tmax,
+              hypso = x$hypso, elevation = x$elevation,
+              all_gauged = TRUE, reservoirs = gr_reservoirs(x$dams))
+m
 }

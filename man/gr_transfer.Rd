@@ -22,3 +22,10 @@ A unit with a calibrated gauge downstream takes that gauge's parameters, with X4
 (unit area / gauge sub-basin area)^0.3 (Lobligeois 2014, as airGRiwrm's transfer to ungauged nodes; at least 0.5)
 and the gauge's celerity. Other units take `fallback` (e.g. a regression on catchment descriptors).
 }
+\examples{
+net <- gr_network(c("a", "b", "c"), c("c", "c", NA), c(800, 600, 500),
+                  lat = c(41, 41.4, 41.2), lon = c(-4, -3.6, -3.2))
+gp <- data.frame(unit = "c", celerity = 1.2, X1 = 350, X2 = -0.5, X3 = 60, X4 = 1.8,
+                 CN1 = 0.4, CN2 = 3)
+gr_transfer(net, gp)
+}

@@ -1,18 +1,23 @@
 Package: gr4jwq
 Type: Package
-Title: Semi-Distributed GR4J-CemaNeige with Human Water Use, Reservoirs and Water Quality
+Title: Semi-Distributed GR4J-CemaNeige Model with Water Use, Reservoirs and River Nutrients
 Version: 0.1.0
-Authors@R: person("Daniel", "Mercado Bettín", role = c("aut", "cre"), email = "daniel.mercado@csic.es")
-Description: A semi-distributed rainfall-runoff model for any river network (grid cells or sub-basins),
-    built on the GR4J and CemaNeige models of 'airGR' and the network tools of 'airGRiwrm'. Adds
-    Hargreaves-Samani potential evapotranspiration, a land-cover crop coefficient and urban direct runoff,
-    irrigation demand (Doll and Siebert 2002), water use as net abstraction, reservoirs with the Hanasaki
-    et al. (2006) operating rule, calibration on daily or monthly KGE', transfer of parameters to ungauged
-    units, and a daily river nitrogen and phosphorus module (GR4J-WQ).
+Authors@R: person("Daniel", "Mercado Bettín", role = c("aut", "cre", "cph"), email = "daniel.mercado@csic.es")
+Description: A semi-distributed rainfall-runoff and river water-quality model for any river network (grid
+    cells or sub-basins), built on the GR4J (Perrin et al. 2003 <doi:10.1016/S0022-1694(03)00225-7>) and
+    CemaNeige (Valéry et al. 2014 <doi:10.1016/j.jhydrol.2014.04.058>) models of 'airGR' and the network tools
+    of 'airGRiwrm'. Adds Hargreaves-Samani potential evapotranspiration, a land-cover crop coefficient and urban
+    direct runoff, irrigation demand (Döll and Siebert 2002 <doi:10.1029/2001WR000355>), water use as net
+    abstraction, reservoirs with the Hanasaki et al. (2006) <doi:10.1016/j.jhydrol.2005.11.011> operating rule,
+    calibration on daily or monthly KGE' (Kling et al. 2012 <doi:10.1016/j.jhydrol.2012.01.011>), transfer of
+    parameters to ungauged units, river temperature, and daily total nitrogen and phosphorus with the retention
+    equations of IMAGE-GNM (Beusen et al. 2015 <doi:10.5194/gmd-8-4045-2015>).
 License: GPL-3
+URL: https://github.com/danielmerbet/gr4jwq
+BugReports: https://github.com/danielmerbet/gr4jwq/issues
 Encoding: UTF-8
 Depends: R (>= 4.1)
 Imports: airGR (>= 1.7.6), airGRiwrm (>= 0.8.1), stats, utils
 Suggests: knitr, rmarkdown
-Config/roxygen2/version: 8.1.2
 VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.2

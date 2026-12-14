@@ -19,3 +19,6 @@ PET in mm/day.
 \description{
 Hargreaves-Samani potential evapotranspiration (FAO-56 form)
 }
+\examples{
+pet_hargreaves(doy = 180, lat = 41, tmean = 22, tmin = 14, tmax = 30)
+}

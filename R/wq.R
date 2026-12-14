@@ -2,7 +2,7 @@
 #
 # One-way coupling: nutrients do not change the water, so the module runs after the hydrology on its daily fluxes.
 # Retention equations from IMAGE-GNM (Beusen et al. 2015, GMD 8, 4045) unless marked "our choice".
-# Sources (export coefficients, "v4"): per unit and year
+# Sources (export coefficients): per unit and year
 #   agricultural diffuse = e_agri R^a X_agri,  natural diffuse = e_nat R^a X_nat (N) or background e_bg R^a land
 #   area (P, km2),  point = X_point,
 #   R = the unit's own GR4J runoff of the year (m/yr), X = land budgets (kg/yr) given by the user. Diffuse sources
@@ -30,11 +30,14 @@ LN <- 1.6 * 2.3^(.n - 1); AN <- 2.6 * 4.7^(.n - 1); RN <- 4.5^(6 - .n)
 .RL <- RN * LN; FD <- .RL / sum(.RL)
 TM <- matrix(0, 6, 6); for (i in 1:5) for (j in (i + 1):6) TM[i, j] <- .RL[j] / sum(.RL[(i + 1):6])
 
-#' Parameters of GR4J-WQ fitted for gr4j-cemaneige-ceab (GRQA v1.4 river concentrations, global fit)
+#' Default parameters of GR4J-WQ
 #'
-#' e_agri, e_nat (N) / e_bg (P, kg P/km2/yr), a (runoff exponent), m_vf (retention multiplier), lentic_n.
+#' Fitted to the long-term mean river TN and TP concentrations of GRQA v1.4 (Virro et al. 2021) at 648 N and
+#' 907 P sites worldwide: e_agri, e_nat (N) / e_bg (P, kg P/km2/yr), a (runoff exponent), m_vf (retention
+#' multiplier), lentic_n. Refit them for a regional application when observations are available.
+#' @format list with elements N and P.
 #' @export
-WQ_PARAMS_V4 <- list(
+WQ_PARAMS <- list(
   N = list(e_agri = 0.061710861813309606, e_nat = 0.21769381770688012, a = 0.34882235352726515,
            m_vf = 1.32852226993892, lentic_n = "harrison"),
   P = list(e_agri = 0.062246975062950925, e_bg = 20.88308169262461, a = 0.31484647330381804, m_vf = 1.0,
@@ -79,7 +82,12 @@ m_steady <- function(Min, V, Qout, kfac, nd0 = 3650) {   # initial mass: steady 
 #'   the dam's release as outflow).
 #' @param dam_area data.frame unit, year, area_km2 (surface area of each dam, for reservoir retention); missing
 #'   areas are capacity / `dam_depth` when `cap_m3` is given.
-#' @param dam_depth mean depth (m) for dams without an area (17.5 m: median capacity/area of the ISIMIP3a dams).
+#' @param dam_depth mean depth (m) for dams without an area (17.5 m: median capacity/area of the GRanD dams).
+#' @return a list of inputs for [gr4jwq()].
+#' @examples
+#' x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+#' inp <- wq_inputs(x$n_agri, x$n_nat, x$n_point, p_agri = x$p_point * 0, p_point = x$p_point,
+#'                  land_km2 = x$land_km2, lakes = x$lakes)
 #' @export
 wq_inputs <- function(n_agri, n_nat, n_point, p_agri, p_point, land_km2 = NULL, lakes = NULL,
                       regulated_lakes = NULL, dam_area = NULL, dam_depth = 17.5)
@@ -90,14 +98,29 @@ wq_inputs <- function(n_agri, n_nat, n_point, p_agri, p_point, land_km2 = NULL, 
 #'
 #' @param run a [gr_run()] with `outputs = "all"`.
 #' @param inputs [wq_inputs()].
-#' @param params list(N = ..., P = ...), default [WQ_PARAMS_V4].
+#' @param params list(N = ..., P = ...), default [WQ_PARAMS].
 #' @param reservoir "plug" or "mixed".
 #' @param local_cap cap (mg/L) of the local concentration output (TN, TP).
 #' @return list per element (N, P): load (kg/day leaving the unit), conc (mg/L in the river leaving the unit),
 #'   local (mg/L of the unit's own diffuse runoff after its small streams: input for small lakes inside the unit),
 #'   budget (sources and losses per process, kg over the run); plus dates.
+#' @examples
+#' x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+#' n <- x$network
+#' net <- gr_network(n$id, n$down, n$area_km2, n$lat, n$lon,
+#'                   upstream_area_km2 = n$upstream_area_km2)
+#' \donttest{
+#' m <- gr_setup(net, x$dates, x$precip, x$tmean, x$tmin, x$tmax,
+#'               hypso = x$hypso, elevation = x$elevation,
+#'               all_gauged = TRUE, reservoirs = gr_reservoirs(x$dams))
+#' run <- gr_run(m, gr_param_table(m, x$params_global), outputs = "all")
+#' inp <- wq_inputs(x$n_agri, x$n_nat, x$n_point, p_agri = x$p_point * 0, p_point = x$p_point,
+#'                  land_km2 = x$land_km2, lakes = x$lakes, dam_area = x$dams)
+#' wq <- gr4jwq(run, inp)
+#' round(wq$N$budget / wq$N$budget[["sources"]], 3)
+#' }
 #' @export
-gr4jwq <- function(run, inputs, params = WQ_PARAMS_V4, reservoir = c("plug", "mixed"), local_cap = c(N = 4.65, P = 0.231)) {
+gr4jwq <- function(run, inputs, params = WQ_PARAMS, reservoir = c("plug", "mixed"), local_cap = c(N = 4.65, P = 0.231)) {
   reservoir <- match.arg(reservoir)
   o <- gr_outputs(run); m <- run$model; net <- m$net; ids <- net$id; nc <- length(ids)
   dates <- o$dates; nd <- length(dates)

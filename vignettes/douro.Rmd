@@ -12,8 +12,8 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height
 full <- identical(Sys.getenv("GR4JCEAB_FULL"), "true")   # the calibration takes long: run it on request
 ```
 
-This walkthrough sets up the model for the upper Douro (Spain) on 24 units of a 0.5° grid, runs it with the
-parameters of the global gr4j-cemaneige-ceab run, calibrates it on two GRDC gauges, and adds water quality.
+This walkthrough sets up the model for the upper Douro (Spain) on 24 units of a 0.5° grid, runs it with
+parameters taken from a global parameter field, calibrates it on two GRDC gauges, and adds water quality.
 All inputs come with the package (`inst/extdata/README_douro.md` lists sources and licences).
 
 ```{r data}
@@ -51,7 +51,7 @@ human <- list(landcover = gr_landcover(forest = x$forest, urban = x$urban),
               reservoirs = gr_reservoirs(x$dams))
 ```
 
-## 3. Run with the global parameters
+## 3. Run with parameters from a global field
 
 `all_gauged = TRUE` gives every unit its own parameter set; `gr_param_table()` takes them from a table.
 
@@ -60,7 +60,7 @@ m <- gr_setup(net, d, x$precip, x$tmean, x$tmin, x$tmax, hypso = x$hypso, elevat
               all_gauged = TRUE, landcover = human$landcover, wateruse = human$wateruse,
               reservoirs = human$reservoirs)
 m
-run <- gr_run(m, gr_param_table(m, x$params_gr4j_cemaneige_ceab), warmup_years = 3, outputs = "all")
+run <- gr_run(m, gr_param_table(m, x$params_global), warmup_years = 3, outputs = "all")
 ```
 
 Observed first: the GRDC-Caravan discharge is in mm/day over the GRDC catchment area; convert it to m3/s.
@@ -74,7 +74,7 @@ k <- dr >= as.Date("2000-01-01") & dr < as.Date("2005-01-01")
 plot(dr[k], obs_m3s[run$run, 2][k], type = "l", col = "black", xlab = "", ylab = "m3/s",
      main = paste("Douro,", g$name[2]))
 lines(dr[k], sim_m3s[k, 2], col = "#2a6fb0")
-legend("topright", c("observed (GRDC-Caravan)", "simulated, global parameters"), col = c("black", "#2a6fb0"), lty = 1, bty = "n")
+legend("topright", c("observed (GRDC-Caravan)", "simulated, global field parameters"), col = c("black", "#2a6fb0"), lty = 1, bty = "n")
 ```
 
 ## 4. Calibrate on the gauges

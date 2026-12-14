@@ -34,3 +34,8 @@ a data.frame of class `gr_network`, rows in the order given.
 \description{
 Build a river network
 }
+\examples{
+net <- gr_network(id = c("a", "b", "c"), down = c("c", "c", NA), area_km2 = c(800, 600, 500),
+                  lat = c(41.0, 41.4, 41.2), lon = c(-4.0, -3.6, -3.2))
+net
+}

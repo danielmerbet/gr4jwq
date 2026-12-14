@@ -23,3 +23,9 @@ list(release, storage).
 \description{
 Hanasaki release of one reservoir
 }
+\examples{
+d <- seq(as.Date("2000-01-01"), as.Date("2002-12-31"), by = "day")
+inflow <- 1e6 * (1 + sin(2 * pi * as.numeric(format(d, "\%j")) / 365))   # m3/day
+h <- h06_release(d, inflow, Cd = rep(2e8, length(d)), irrigation = FALSE)
+range(h$storage)
+}

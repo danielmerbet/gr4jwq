@@ -21,6 +21,13 @@ gr_landcover(
 
 \item{urban_min}{smallest urban fraction that gets a direct-runoff node.}
 }
+\value{
+a list of land-cover options for [gr_setup()].
+}
 \description{
 Land-cover options
+}
+\examples{
+x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+lc <- gr_landcover(forest = x$forest, urban = x$urban)
 }

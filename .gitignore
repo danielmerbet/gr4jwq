@@ -2,3 +2,4 @@
 .RData
 *.tar.gz
 gr4jwq.Rcheck/
+tools/

@@ -22,3 +22,7 @@ available). Default coefficients: regional regressions fitted to GRQA v1.4 river
 1981-2025) by Koppen-Geiger main group: A tropical, B arid, C temperate, D cold + E polar. Supply your own
 `coef` (columns group, a, b, k) for a local fit.
 }
+\examples{
+tas <- matrix(10 + 10 * sin(seq(0, 6, length.out = 365)), 365, 1)
+summary(river_temperature(tas, "C")[, 1])
+}

@@ -17,3 +17,15 @@ list: dis (m3/s), qtot (the unit's own runoff before routing, mm/day), evap (act
 \description{
 Needs a run with `outputs = "all"`. All matrices days x units of the run period.
 }
+\examples{
+x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
+n <- x$network
+net <- gr_network(n$id, n$down, n$area_km2, n$lat, n$lon,
+                  upstream_area_km2 = n$upstream_area_km2)
+m <- gr_setup(net, x$dates, x$precip, x$tmean, x$tmin, x$tmax,
+              hypso = x$hypso, elevation = x$elevation,
+              all_gauged = TRUE)
+run <- gr_run(m, gr_param_table(m, x$params_global), outputs = "all")
+o <- gr_outputs(run)
+names(o)
+}
