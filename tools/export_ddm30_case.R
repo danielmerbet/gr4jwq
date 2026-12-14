@@ -1,6 +1,6 @@
 # Development tool: export one DDM30 basin of the gr4j-cemaneige-ceab project (~/GR4J) into the plain inputs of
 # the package, for the reproduction tests. Run from the project directory:
-#   Rscript ~/gr4jceab/tools/export_ddm30_case.R <basin> <first year> <last year> <out.rds> [cellparams.csv]
+#   Rscript ~/gr4jwq/tools/export_ddm30_case.R <basin> <first year> <last year> <out.rds> [cellparams.csv]
 # The output holds project data (ISIMIP forcing, GRDC discharge, dam data): for local tests only, not for release.
 args <- commandArgs(TRUE)
 basin <- as.integer(args[1]); y0 <- as.integer(args[2]); y1 <- as.integer(args[3]); out <- args[4]

@@ -1,6 +1,6 @@
 # Build inst/extdata/douro.rds, the example case of the package, from the gr4j-cemaneige-ceab project (~/GR4J).
 # Only redistributable inputs (licences in inst/extdata/README_douro.md). Run from the project directory:
-#   Rscript ~/gr4jceab/tools/make_example_douro.R <case.rds from export_ddm30_case.R> ~/gr4jceab/inst/extdata/douro.rds
+#   Rscript ~/gr4jwq/tools/make_example_douro.R <case.rds from export_ddm30_case.R> ~/gr4jwq/inst/extdata/douro.rds
 args <- commandArgs(TRUE)
 x <- readRDS(args[1]); out <- args[2]
 y0 <- 1979; y1 <- 2016

@@ -17,8 +17,8 @@ parameters of the global gr4j-cemaneige-ceab run, calibrates it on two GRDC gaug
 All inputs come with the package (`inst/extdata/README_douro.md` lists sources and licences).
 
 ```{r data}
-library(gr4jceab)
-x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jceab"))
+library(gr4jwq)
+x <- readRDS(system.file("extdata", "douro.rds", package = "gr4jwq"))
 str(x$network)
 ```
 

@@ -1,6 +1,6 @@
 # Self-contained checks on a synthetic 3-unit network (no external data): set-up with every module, parameter
 # recovery by calibration, water balance of the abstraction, GR4J-WQ mass balance.
-library(gr4jceab)
+library(gr4jwq)
 set.seed(1)
 check <- function(ok, what) { cat(sprintf("%-60s %s\n", what, if (ok) "ok" else "FAILED")); if (!ok) stop(what) }
 

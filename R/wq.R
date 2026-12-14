@@ -1,4 +1,4 @@
-# GR4J-WQ: daily total nitrogen (TN) and total phosphorus (TP) in rivers, driven by a gr4jceab run.
+# GR4J-WQ: daily total nitrogen (TN) and total phosphorus (TP) in rivers, driven by a gr4jwq run.
 #
 # One-way coupling: nutrients do not change the water, so the module runs after the hydrology on its daily fluxes.
 # Retention equations from IMAGE-GNM (Beusen et al. 2015, GMD 8, 4045) unless marked "our choice".

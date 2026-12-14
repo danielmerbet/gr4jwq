@@ -1,7 +1,7 @@
 # Development test: the package reproduces the project's R/calibrate.R on an exported basin.
 #   Rscript tools/test_reference.R <case.rds> <ref dir A (fixed parameters, --isimip)> [<ref dir B (calibration)>]
 args <- commandArgs(TRUE)
-suppressMessages(library(gr4jceab))
+suppressMessages(library(gr4jwq))
 x <- readRDS(args[1])
 sub_days <- function(y0, y1) which(as.integer(format(x$dates, "%Y")) >= y0 & as.integer(format(x$dates, "%Y")) <= y1)
 setup <- function(k, gauges = NULL, all = FALSE) {

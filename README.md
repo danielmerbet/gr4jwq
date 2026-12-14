@@ -1,4 +1,4 @@
-# gr4jceab
+# gr4jwq
 
 A semi-distributed rainfall–runoff and river water-quality model for any river network: grid cells or sub-basins,
 from one catchment to a continent. It is the model behind the global ISIMIP4 simulations **gr4j-cemaneige-ceab**,
@@ -27,13 +27,13 @@ and [airGRiwrm](https://cran.r-project.org/package=airGRiwrm) (networks, routing
 ```r
 install.packages(c("airGR", "airGRiwrm"))
 # from a local copy of this repository:
-install.packages("path/to/gr4jceab", repos = NULL, type = "source")
+install.packages("path/to/gr4jwq", repos = NULL, type = "source")
 ```
 
 ## Use
 
 ```r
-library(gr4jceab)
+library(gr4jwq)
 net <- gr_network(id, down, area_km2, lat, lon)                       # your units
 m   <- gr_setup(net, dates, precip, tmean, tmin, tmax, elevation = z,
                 gauges = data.frame(gauge_id = "G1", unit = "u17"),
